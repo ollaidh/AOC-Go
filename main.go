@@ -4,6 +4,8 @@ import (
 	year2024 "aoc/2024"
 	year2025 "aoc/2025"
 	"fmt"
+	"os"
+	"strconv"
 	"time"
 )
 
@@ -17,27 +19,73 @@ type Date struct {
 	part int
 }
 
-func main() {
-	tasks := map[Date]Solver{
-		{year: 2024, day: 1, part: 1}: year2024.Day1Part1{},
-		{year: 2024, day: 1, part: 2}: year2024.Day1Part2{},
-		{year: 2024, day: 2, part: 1}: year2024.Day2Part1{},
-		{year: 2024, day: 2, part: 2}: year2024.Day2Part2{},
-		{year: 2025, day: 1, part: 1}: year2025.Day1Part1{},
-		{year: 2025, day: 1, part: 2}: year2025.Day1Part2{},
-		{year: 2025, day: 2, part: 1}: year2025.Day2Part1{},
-		{year: 2025, day: 2, part: 2}: year2025.Day2Part2{},
-		{year: 2025, day: 3, part: 1}: year2025.Day3Part1{},
-		{year: 2025, day: 3, part: 2}: year2025.Day3Part2{},
+var tasks = map[Date]Solver{
+	{year: 2024, day: 1, part: 1}: year2024.Day1Part1{},
+	{year: 2024, day: 1, part: 2}: year2024.Day1Part2{},
+	{year: 2024, day: 2, part: 1}: year2024.Day2Part1{},
+	{year: 2024, day: 2, part: 2}: year2024.Day2Part2{},
+	{year: 2025, day: 1, part: 1}: year2025.Day1Part1{},
+	{year: 2025, day: 1, part: 2}: year2025.Day1Part2{},
+	{year: 2025, day: 2, part: 1}: year2025.Day2Part1{},
+	{year: 2025, day: 2, part: 2}: year2025.Day2Part2{},
+	{year: 2025, day: 3, part: 1}: year2025.Day3Part1{},
+	{year: 2025, day: 3, part: 2}: year2025.Day3Part2{},
+}
+
+func getDate(args []string) (Date, error) {
+	if len(args) >= 3 {
+		argYear, err := strconv.Atoi(args[0])
+		if err != nil {
+			return Date{}, fmt.Errorf("invalid year %q: %w\n", args[0], err)
+		}
+		argDay, err := strconv.Atoi(args[1])
+		if err != nil {
+			return Date{}, fmt.Errorf("invalid day %q: %w\n", args[1], err)
+		}
+		argPart, err := strconv.Atoi(args[2])
+		if err != nil {
+			return Date{}, fmt.Errorf("invalid part %q: %w\n", args[1], err)
+		}
+		return Date{argYear, argDay, argPart}, nil
+	} else if len(args) > 0 {
+		return Date{}, fmt.Errorf("not enough arguments\n")
 	}
+	return Date{}, nil
+}
+
+func getCurrentTasks(tasks map[Date]Solver, args []string) (map[Date]Solver, error) {
+	date, err := getDate(args)
+	if err != nil {
+		return map[Date]Solver{}, fmt.Errorf("%s", err.Error())
+	}
+	if date != (Date{}) {
+		if tasks[date] == nil {
+			return map[Date]Solver{}, fmt.Errorf("Solution for {Year: %d, Day: %d, Part %d} does not exist\n", date.year, date.day, date.part)
+		}
+		return map[Date]Solver{
+			date: tasks[date],
+		}, nil
+	}
+	return tasks, nil
+}
+
+func main() {
+
 	var result string
+
+	args := os.Args[1:] // expects args in format "2026 12 2"
+
+	currTasks, err := getCurrentTasks(tasks, args)
+	if err != nil {
+		panic(err)
+	}
 
 	inputsFolderPath, err := getInputsFolderPath()
 	if err != nil {
 		panic(err)
 	}
 
-	for date, callable := range tasks {
+	for date, callable := range currTasks {
 		filePaths := getInputFilePaths(date, inputsFolderPath)
 
 		for _, filepath := range filePaths {
