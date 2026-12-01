@@ -22,9 +22,13 @@ func TestGetDate(t *testing.T) {
 	assert.Equal(t, Date{2026, 12, 2}, date)
 	assert.Nil(t, err)
 
-	date, err = getDate([]string{"2026", "5"})
-	assert.Equal(t, Date{year: 0, day: 0, part: 0}, date)
-	assert.EqualError(t, err, "not enough arguments\n")
+	date, err = getDate([]string{"2026"})
+	assert.Equal(t, Date{year: 2026}, date)
+	assert.Nil(t, err)
+
+	date, err = getDate([]string{"2026", "12"})
+	assert.Equal(t, Date{year: 2026, day: 12}, date)
+	assert.Nil(t, err)
 
 	date, err = getDate([]string{"2026", "l", "1"})
 	assert.Equal(t, Date{year: 0, day: 0, part: 0}, date)

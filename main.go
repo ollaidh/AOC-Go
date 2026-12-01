@@ -33,24 +33,29 @@ var tasks = map[Date]Solver{
 }
 
 func getDate(args []string) (Date, error) {
-	if len(args) >= 3 {
-		argYear, err := strconv.Atoi(args[0])
-		if err != nil {
-			return Date{}, fmt.Errorf("invalid year %q: %w\n", args[0], err)
-		}
+	if len(args) == 0 {
+		return Date{}, nil
+	}
+	argYear, err := strconv.Atoi(args[0])
+	if err != nil {
+		return Date{}, fmt.Errorf("invalid year %q: %w\n", args[0], err)
+	}
+	if len(args) > 1 {
 		argDay, err := strconv.Atoi(args[1])
 		if err != nil {
 			return Date{}, fmt.Errorf("invalid day %q: %w\n", args[1], err)
 		}
-		argPart, err := strconv.Atoi(args[2])
-		if err != nil {
-			return Date{}, fmt.Errorf("invalid part %q: %w\n", args[1], err)
+		if len(args) > 2 {
+			argPart, err := strconv.Atoi(args[2])
+			if err != nil {
+				return Date{}, fmt.Errorf("invalid part %q: %w\n", args[1], err)
+			}
+			return Date{year: argYear, day: argDay, part: argPart}, nil
+		} else {
+			return Date{year: argYear, day: argDay}, nil
 		}
-		return Date{argYear, argDay, argPart}, nil
-	} else if len(args) > 0 {
-		return Date{}, fmt.Errorf("not enough arguments\n")
 	}
-	return Date{}, nil
+	return Date{year: argYear}, nil
 }
 
 func getCurrentTasks(tasks map[Date]Solver, args []string) (map[Date]Solver, error) {
