@@ -19,19 +19,6 @@ type Date struct {
 	part int
 }
 
-var tasks = map[Date]Solver{
-	{year: 2024, day: 1, part: 1}: year2024.Day1Part1{},
-	{year: 2024, day: 1, part: 2}: year2024.Day1Part2{},
-	{year: 2024, day: 2, part: 1}: year2024.Day2Part1{},
-	{year: 2024, day: 2, part: 2}: year2024.Day2Part2{},
-	{year: 2025, day: 1, part: 1}: year2025.Day1Part1{},
-	{year: 2025, day: 1, part: 2}: year2025.Day1Part2{},
-	{year: 2025, day: 2, part: 1}: year2025.Day2Part1{},
-	{year: 2025, day: 2, part: 2}: year2025.Day2Part2{},
-	{year: 2025, day: 3, part: 1}: year2025.Day3Part1{},
-	{year: 2025, day: 3, part: 2}: year2025.Day3Part2{},
-}
-
 func getDate(args []string) (Date, error) {
 	if len(args) == 0 {
 		return Date{}, nil
@@ -63,7 +50,7 @@ func getCurrentTasks(tasks map[Date]Solver, args []string) (map[Date]Solver, err
 	if err != nil {
 		return map[Date]Solver{}, fmt.Errorf("%s", err.Error())
 	}
-	if date != (Date{}) {
+	if date.part != 0 {
 		if tasks[date] == nil {
 			return map[Date]Solver{}, fmt.Errorf("Solution for {Year: %d, Day: %d, Part %d} does not exist\n", date.year, date.day, date.part)
 		}
@@ -71,10 +58,42 @@ func getCurrentTasks(tasks map[Date]Solver, args []string) (map[Date]Solver, err
 			date: tasks[date],
 		}, nil
 	}
+	if date.day != 0 {
+		dayTasks := make(map[Date]Solver)
+		for dateTask, solverTask := range tasks {
+			if date.year == dateTask.year && date.day == dateTask.day {
+				dayTasks[dateTask] = solverTask
+			}
+		}
+		return dayTasks, nil
+	}
+	if date.year != 0 {
+		yearTasks := make(map[Date]Solver)
+		for yearTask, solverTask := range tasks {
+			if date.year == yearTask.year {
+				yearTasks[yearTask] = solverTask
+			}
+		}
+		return yearTasks, nil
+	}
 	return tasks, nil
+
 }
 
 func main() {
+
+	var tasks = map[Date]Solver{
+		{year: 2024, day: 1, part: 1}: year2024.Day1Part1{},
+		{year: 2024, day: 1, part: 2}: year2024.Day1Part2{},
+		{year: 2024, day: 2, part: 1}: year2024.Day2Part1{},
+		{year: 2024, day: 2, part: 2}: year2024.Day2Part2{},
+		{year: 2025, day: 1, part: 1}: year2025.Day1Part1{},
+		{year: 2025, day: 1, part: 2}: year2025.Day1Part2{},
+		{year: 2025, day: 2, part: 1}: year2025.Day2Part1{},
+		{year: 2025, day: 2, part: 2}: year2025.Day2Part2{},
+		{year: 2025, day: 3, part: 1}: year2025.Day3Part1{},
+		{year: 2025, day: 3, part: 2}: year2025.Day3Part2{},
+	}
 
 	var result string
 

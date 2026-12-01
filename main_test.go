@@ -49,7 +49,23 @@ func TestGetCurrentTasks(t *testing.T) {
 		{year: 2025, day: 3, part: 2}: year2025.Day3Part2{},
 	}
 
-	result, err := getCurrentTasks(tasks, []string{"2024", "2", "1"})
+	result, err := getCurrentTasks(tasks, []string{"2024", "2"})
+	assert.Equal(t, map[Date]Solver{
+		{year: 2024, day: 2, part: 1}: year2024.Day2Part1{},
+		{year: 2024, day: 2, part: 2}: year2024.Day2Part2{},
+	}, result)
+	assert.Nil(t, err)
+
+	result, err = getCurrentTasks(tasks, []string{"2024"})
+	assert.Equal(t, map[Date]Solver{
+		{year: 2024, day: 1, part: 1}: year2024.Day1Part1{},
+		{year: 2024, day: 1, part: 2}: year2024.Day1Part2{},
+		{year: 2024, day: 2, part: 1}: year2024.Day2Part1{},
+		{year: 2024, day: 2, part: 2}: year2024.Day2Part2{},
+	}, result)
+	assert.Nil(t, err)
+
+	result, err = getCurrentTasks(tasks, []string{"2024", "2", "1"})
 	assert.Equal(t, map[Date]Solver{{year: 2024, day: 2, part: 1}: year2024.Day2Part1{}}, result)
 	assert.Nil(t, err)
 
