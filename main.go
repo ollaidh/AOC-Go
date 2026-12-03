@@ -3,8 +3,11 @@ package main
 import (
 	year2024 "aoc/2024"
 	year2025 "aoc/2025"
+	"cmp"
 	"fmt"
+	"maps"
 	"os"
+	"slices"
 	"strconv"
 	"time"
 )
@@ -17,6 +20,20 @@ type Date struct {
 	year int
 	day  int
 	part int
+}
+
+func (dateLeft Date) compareDates(dateRight Date, desc bool) int {
+	sortSign := 1
+	if desc == true {
+		sortSign = -1
+	}
+	if compareResult := cmp.Compare(dateLeft.year, dateRight.year); compareResult != 0 {
+		return compareResult * sortSign
+	}
+	if compareResult := cmp.Compare(dateLeft.day, dateRight.day); compareResult != 0 {
+		return compareResult * sortSign
+	}
+	return cmp.Compare(dateLeft.part, dateRight.part) * sortSign
 }
 
 func getDate(args []string) (Date, error) {
@@ -108,13 +125,16 @@ func main() {
 		panic(err)
 	}
 
-	for date, callable := range currTasks {
+	currTasksDates := slices.Collect(maps.Keys(currTasks))
+	slices.SortFunc(currTasksDates, func(a, b Date) int { return a.compareDates(b, true) })
+
+	for _, date := range currTasksDates {
 		filePaths := getInputFilePaths(date, inputsFolderPath)
 
 		for _, filepath := range filePaths {
 			input := getDataFromFile(filepath)
 			start := time.Now()
-			result = callable.Solve(input)
+			result = currTasks[date].Solve(input)
 			end := time.Now()
 			fmt.Printf("Year %v Day %v Part %v\n", date.year, date.day, date.part)
 			fmt.Printf("\tFile: %v\n", filepath)

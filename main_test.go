@@ -9,6 +9,56 @@ import (
 	year2025 "aoc/2025"
 )
 
+func TestCompareDates(t *testing.T) {
+	dateLeft := Date{2024, 10, 2}
+	dateRight := Date{2025, 1, 1}
+	assert.Equal(t, -1, dateLeft.compareDates(dateRight, false))
+
+	dateLeft = Date{2025, 10, 2}
+	dateRight = Date{2023, 1, 1}
+	assert.Equal(t, 1, dateLeft.compareDates(dateRight, false))
+
+	dateLeft = Date{2025, 10, 2}
+	dateRight = Date{2025, 1, 2}
+	assert.Equal(t, 1, dateLeft.compareDates(dateRight, false))
+
+	dateLeft = Date{2025, 10, 1}
+	dateRight = Date{2025, 10, 2}
+	assert.Equal(t, -1, dateLeft.compareDates(dateRight, false))
+
+	dateLeft = Date{2025, 10, 2}
+	dateRight = Date{2025, 10, 1}
+	assert.Equal(t, 1, dateLeft.compareDates(dateRight, false))
+
+	dateLeft = Date{2025, 10, 1}
+	dateRight = Date{2025, 10, 1}
+	assert.Equal(t, 0, dateLeft.compareDates(dateRight, false))
+
+	dateLeft = Date{2024, 10, 2}
+	dateRight = Date{2025, 1, 1}
+	assert.Equal(t, 1, dateLeft.compareDates(dateRight, true))
+
+	dateLeft = Date{2025, 10, 2}
+	dateRight = Date{2023, 1, 1}
+	assert.Equal(t, -1, dateLeft.compareDates(dateRight, true))
+
+	dateLeft = Date{2025, 10, 2}
+	dateRight = Date{2025, 1, 2}
+	assert.Equal(t, -1, dateLeft.compareDates(dateRight, true))
+
+	dateLeft = Date{2025, 10, 1}
+	dateRight = Date{2025, 10, 2}
+	assert.Equal(t, 1, dateLeft.compareDates(dateRight, true))
+
+	dateLeft = Date{2025, 10, 2}
+	dateRight = Date{2025, 10, 1}
+	assert.Equal(t, -1, dateLeft.compareDates(dateRight, true))
+
+	dateLeft = Date{2025, 10, 1}
+	dateRight = Date{2025, 10, 1}
+	assert.Equal(t, 0, dateLeft.compareDates(dateRight, true))
+}
+
 func TestGetDate(t *testing.T) {
 	date, err := getDate([]string{"2024", "2", "1"})
 	assert.Equal(t, Date{2024, 2, 1}, date)
