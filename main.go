@@ -38,9 +38,8 @@ func getDate(args []string) (Date, error) {
 				return Date{}, fmt.Errorf("invalid part %q: %w\n", args[1], err)
 			}
 			return Date{year: argYear, day: argDay, part: argPart}, nil
-		} else {
-			return Date{year: argYear, day: argDay}, nil
 		}
+		return Date{year: argYear, day: argDay}, nil
 	}
 	return Date{year: argYear}, nil
 }
